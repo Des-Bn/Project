@@ -30,10 +30,6 @@ On your own branch, make a minimal change to `analysis/activity_analysis.R` such
 - GitHub tracks exactly which lines changed.
 - The file on `main` is the current version; older versions remain in **History**.
 
-## Workshop safety
-
-All data in this repository are synthetic. Do not upload unpublished lab data, credentials, patient/animal identifiers from real experiments, or institutional files. The private setting is not equivalent to institutional data-management approval.
-
 ## If you get stuck
 
 Use GitHub's browser interface, ask a presenter to review your branch, or follow along with a partner. Avoid force-pushing, resetting shared branches, or deleting anything during this exercise.
