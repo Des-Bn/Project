@@ -1,6 +1,6 @@
 # Project
 
-**GitHub version-control demonstration for a neuroscience lab retreat**
+**GitHub version-control demonstration lab retreat**
 
 This repository shows how a single research analysis evolves through Git commits. It is a teaching example—not a real experiment. **All mouse activity data are synthetic.**
 
