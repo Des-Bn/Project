@@ -1,0 +1,15 @@
+# Generated results: reproducible from scripts and input data.
+/results/
+
+# Example of a local-only raw-data directory (never store sensitive data here).
+/data/raw/
+
+# Local R / RStudio session files.
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Operating-system artifacts.
+.DS_Store
+Thumbs.db
