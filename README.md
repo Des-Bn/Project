@@ -61,5 +61,3 @@ workshop/
 ```
 
 For lab projects, keep analysis code, metadata and small shareable examples under version control. Store large or sensitive raw data in the approved institutional storage, and document how to obtain them. Ignoring a file does not remove it from existing Git history.
-
-Workshop contact: Tobias Pohl
