@@ -1,35 +1,104 @@
-# Lab retreat exercise: your first GitHub contribution
+# GitHub exercises
 
-**Goal:** Make a small, reviewable change without overwriting another person's work.
-Work in pairs. Estimated time: 20–25 minutes.
+Work in pairs for the browser exercises. Use one GitHub account per person, and swap the contributor/reviewer roles after the first pull request.
 
-## Before the session
+Start on [main](../README.md). Check that you can open the repository before we start. If you have read-only access, ask us to sort out permissions.
 
-1. Sign in to your GitHub account.
-2. The presenter must grant you write access to the private `Project` repository, or provide an alternative classroom repository. A private repo is not visible to everyone automatically.
-3. Open the `main` branch. Inspect `analysis/activity_analysis.R` and its **History**. Do not edit `main` directly during the exercise.
+## 1. What changed in the analysis? (10 min)
 
-## Beginner track: browser only
+Open [activity_analysis.R](../analysis/activity_analysis.R) and click **History**.
 
-1. Create a branch named `exercise/<your-initials>` from `main`.
-2. On that branch, create `workshop/contributions/<your-initials>.md`.
-3. Add 2–3 sentences: (a) one problem with sharing analysis scripts; (b) one practice that improves reproducibility.
-4. Commit your change with a descriptive message (for example, `Document reproducibility idea`).
-5. Open a pull request from your branch into `main`.
-6. Ask another pair to review the change and leave a comment. **Do not merge until the presenters approve.**
+1. Find the first version of the script. What did it calculate?
+2. Find the commit that introduced individual data points in the figure. Which lines were added or removed?
+3. Find the commit that added batch to the model. How did the model formula change?
+4. Open the diff between versions 1 and 4 (linked in the main README). Where did the input checks and output files come from?
 
-## Optional challenge: for R/Python users
+Discuss: A reviewer asks which script generated a figure six months ago. What would you need to record to answer that question? Is a commit hash alone sufficient?
 
-On your own branch, make a minimal change to `analysis/activity_analysis.R` such as printing the median movement per group. Commit it, then open a pull request. Compare your branch with `main` in the **Files changed** view.
+## 2. Make a change on your own branch (15 min)
 
-## Things to notice
+Use the browser; no local installation is required.
 
-- A **commit** is a recorded snapshot of changes.
-- A **branch** lets you work independently of `main`.
-- A **pull request** proposes changes and invites review before merging.
-- GitHub tracks exactly which lines changed.
-- The file on `main` is the current version; older versions remain in **History**.
+1. From the repository's branch selector, create `exercise/<your-initials>-<number>` from `main`, replacing the placeholders with your own identifier (e.g. `exercise/tp-1`).
+2. On that branch, use **Add file > Create new file**. Name the file `workshop/contributions/tp-1.md`, replacing `tp-1` with your identifier.
+3. Inspect the [CSV](../data/example_data.csv) and [data dictionary](../data/README.md). Write a short analysis note containing:
+   - one check you would run before analysing the data;
+   - one limitation of the design or the analysis;
+   - one detail you would need to reproduce a figure from a real experiment.
+4. Commit to your exercise branch. Use a message that describes the change, e.g. `Document activity data QC checks`.
+5. Open a pull request with your branch as the compare branch and `main` as the base. Write a short description of what you checked.
 
-## If you get stuck
+Check the branch name before committing. Please don't merge exercise PRs into `main`.
 
-Use GitHub's browser interface, ask a presenter to review your branch, or follow along with a partner. Avoid force-pushing, resetting shared branches, or deleting anything during this exercise.
+## 3. Review a colleague's pull request (10 min)
+
+Open another pair's pull request.
+
+- Read the description and inspect **Files changed**. Does the proposed change match the description?
+- Leave one specific comment or question on a line of the diff, rather than a general "looks good".
+- The contributor responds, makes a follow-up commit on the same branch if needed, and checks that the PR updates automatically.
+
+Discuss the difference between a review comment, a commit and a pull request. Would you approve the change as it stands? Use a comment or review; don't merge the PR.
+
+## 4. Open an issue for an analysis improvement (5 min)
+
+If issues are enabled, create a small issue describing a real improvement to the example analysis. Include the current behaviour, the proposed change and how you would check it. For instance, the group summary does not contain sample sizes or a measure of variability.
+
+Prefix the title with `[Workshop]`. If you tackle the issue in exercise 5, reference its number in the PR description (e.g. `Related to #12`, using your actual issue number). Don't use a closing keyword unless the issue should close when the PR merges.
+
+## 5. Extend the R analysis (15–20 min; optional)
+
+Use a fresh branch from `main`. Pick one task:
+
+| Task | Expected change |
+| --- | --- |
+| A. Descriptive statistics | Add a separate summary with n, mean, median and SD per group, without changing the existing mean output. |
+| B. Batch QC | Print a group-by-batch count table before fitting the model. |
+| C. Figure | Add the number of animals in each group to the plot labels. |
+| D. Input validation | Add a check for empty mouse IDs and explain why it matters. |
+
+Run the analysis from the repository root in R/RStudio:
+
+```r
+source("analysis/activity_analysis.R")
+```
+
+Check the output against the data dictionary. Each group has 12 rows and each batch has three animals per group. Inspect the figure and the model output. If you cannot run R, mark the change as not run in the PR.
+
+Commit the script change and open a small PR. The description should say what changed, why, and how you tested it. Do not commit the generated `results/` directory.
+
+### Working locally (GitHub Desktop or terminal)
+
+In GitHub Desktop, clone the repo if necessary, select your branch, open it in your editor and commit/push the changed script. To use the terminal instead, start in a new directory where no `Project` folder exists:
+
+```sh
+git clone https://github.com/topohl/Project.git
+cd Project
+git switch -c exercise/tp-2
+git status
+```
+
+Replace `tp-2` with your own unused branch identifier before running the switch command. Edit and save the script, then:
+
+```sh
+Rscript analysis/activity_analysis.R
+git diff
+git add analysis/activity_analysis.R
+git diff --staged
+git commit -m "Add group sample sizes to activity summary"
+git push -u origin HEAD
+```
+
+Use a commit message that matches your own change. If R or Git is not installed, stay with the browser track. If a command fails, read the message before proceeding. Don't use `git add .` as a shortcut.
+
+## 6. Resolve a merge conflict (optional, in pairs)
+
+Ask a presenter to set up a disposable shared base branch and two branches from it. Both participants should edit the same sentence in a small Markdown file, independently.
+
+Open both pull requests into the disposable base branch (not `main`). After the first PR is merged, inspect the second. Resolve the conflicting sentence in GitHub's conflict editor if available, retaining the agreed wording; otherwise work through it with a presenter locally. Review the resolved diff before merging.
+
+What caused the conflict? Why can Git combine some changes automatically but not this one?
+
+## Before you leave
+
+Check that your work is on your own exercise branch, your PR is reviewable and no unpublished data or credentials are included. Keep exercise PRs open for discussion, or close them after the presenters have reviewed them. No force pushes, history rewrites or branch deletions are needed.
