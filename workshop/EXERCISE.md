@@ -2,7 +2,7 @@
 
 Work in pairs for the browser exercises. Use one GitHub account per person, and swap the contributor/reviewer roles after the first pull request.
 
-Start on [main](../README.md). Check that you can open the repository before we start. If you have read-only access, ask us to sort out permissions.
+Start on [main](../README.md). Use a separate branch for each exercise that involves editing files. Ask us if you need write access.
 
 ## 1. What changed in the analysis? (10 min)
 
@@ -57,7 +57,7 @@ Use a fresh branch from `main`. Pick one task:
 | C. Figure | Add the number of animals in each group to the plot labels. |
 | D. Input validation | Add a check for empty mouse IDs and explain why it matters. |
 
-Run the analysis from the repository root in R/RStudio:
+Open `Project.Rproj` and follow the [RStudio instructions](RSTUDIO.md) to create a branch, edit the script and run it. From the Console:
 
 ```r
 source("analysis/activity_analysis.R")
@@ -67,29 +67,9 @@ Check the output against the data dictionary. Each group has 12 rows and each ba
 
 Commit the script change and open a small PR. The description should say what changed, why, and how you tested it. Do not commit the generated `results/` directory.
 
-### Working locally (GitHub Desktop or terminal)
+### Other editors
 
-In GitHub Desktop, clone the repo if necessary, select your branch, open it in your editor and commit/push the changed script. To use the terminal instead, start in a new directory where no `Project` folder exists:
-
-```sh
-git clone https://github.com/topohl/Project.git
-cd Project
-git switch -c exercise/tp-2
-git status
-```
-
-Replace `tp-2` with your own unused branch identifier before running the switch command. Edit and save the script, then:
-
-```sh
-Rscript analysis/activity_analysis.R
-git diff
-git add analysis/activity_analysis.R
-git diff --staged
-git commit -m "Add group sample sizes to activity summary"
-git push -u origin HEAD
-```
-
-Use a commit message that matches your own change. If R or Git is not installed, stay with the browser track. If a command fails, read the message before proceeding. Don't use `git add .` as a shortcut.
+You can also use GitHub Desktop with any editor, or Git in the terminal. Run `Rscript analysis/activity_analysis.R` from the project root and inspect the diff before committing.
 
 ## 6. Resolve a merge conflict (optional, in pairs)
 
@@ -99,6 +79,3 @@ Open both pull requests into the disposable base branch (not `main`). After the 
 
 What caused the conflict? Why can Git combine some changes automatically but not this one?
 
-## Before you leave
-
-Check that your work is on your own exercise branch, your PR is reviewable and no unpublished data or credentials are included. Keep exercise PRs open for discussion, or close them after the presenters have reviewed them. No force pushes, history rewrites or branch deletions are needed.

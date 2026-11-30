@@ -15,8 +15,8 @@
 
 - Check access with participants before the retreat. This repo is private; don't change its visibility just for the workshop. Invite participants with appropriate permissions or provide a separate practice repo. Ensure at least one pair can create branches and PRs; check whether Issues is enabled.
 - Check the presentation and open the four historical commits from the main README. Keep `main` as the shared reference for all exercises.
-- Run the R script in a clean clone, from the repository root. Check that the four outputs are generated and ignored by Git. A local R installation is only needed for the optional coding track.
-- Have a browser-only route available in case GitHub Desktop, Git or R is unavailable.
+- Open `Project.Rproj` in RStudio and test Source, the Git pane and the four outputs before the session. Check GitHub authentication and push access on a practice branch.
+- Have participants using RStudio follow [RSTUDIO.md](RSTUDIO.md). Keep the browser exercises available for anyone without R or Git.
 - Use temporary exercise branches for all live changes. Do not merge participant work into `main` during the session.
 
 ## Conflict demonstration
@@ -38,4 +38,3 @@ Open two PRs with `demo/conflict-base` as the base. Merge one, then show the con
 - What does an analysis change need before we merge it: clear motivation, appropriate checks, and review of the scientific assumptions as well as the code.
 - A Git commit is useful provenance, but it does not by itself record an external data version, package versions or random seeds.
 
-The dataset is illustrative; the purpose of comparing the models is to teach how to review a change in an analysis, not to draw conclusions about stress.

@@ -1,14 +1,14 @@
-# Example data
+# Activity data
 
-`example_data.csv` contains illustrative mouse activity values prepared for the lab retreat. They were not collected from animals and must not be used as experimental evidence. There is one row per mouse; the design is balanced across four batches and two groups (n = 3 per group per batch).
+`example_data.csv`: example values prepared for the workshop, not measurements from animals. One row per mouse; 4 batches, 2 groups, 3 mice per group and batch.
 
 | Column | Description |
 | --- | --- |
-| `mouse_id` | Unique example animal identifier |
-| `batch` | Experimental batch (B1–B4) |
-| `group` | CON = control; SIS = social instability stress |
-| `movement_per_hour` | Example movement events per hour |
+| mouse_id | Animal ID |
+| batch | Batch (B1–B4) |
+| group | CON = control; SIS = social instability stress |
+| movement_per_hour | Movement events per hour |
 
-Keep the original CSV unchanged during the analysis exercises. If you want to explore a QC failure, use a temporary local copy. The example is deliberately small and has no repeated measures or cage-level metadata. A real study would require an appropriate experimental unit, design and model; batch adjustment alone would not resolve all possible confounding.
+QC reference: 24 rows, 24 unique IDs, 12 per group, no missing activity values. Mean activity: CON = 17.48, SIS = 19.34.
 
-Quick checks: 24 rows, 24 distinct IDs, 12 observations per group, no missing activity values. The unadjusted group means are approximately 17.48 (CON) and 19.34 (SIS) events/hour.
+The CSV does not include cage IDs or repeated observations.
