@@ -1,8 +1,6 @@
-# Project - synthetic mouse activity analysis
-# Version 4: add data checks and reproducibility information.
-# IMPORTANT: These data are invented solely for a GitHub workshop.
-# Run from the repository root: source("analysis/activity_analysis.R")
-# This script uses base R; no additional packages are needed.
+# Mouse activity: group comparison and batch adjustment
+# Run from the repository root with source("analysis/activity_analysis.R").
+# Base R only; see data/README.md for the example dataset.
 
 data_path <- "data/example_data.csv"
 if (!file.exists(data_path)) {
@@ -16,7 +14,8 @@ if (!all(required_columns %in% names(dat))) stop("Missing input columns.")
 if (anyNA(dat[required_columns])) stop("Missing values in required columns.")
 if (anyDuplicated(dat$mouse_id)) stop("Mouse IDs must be unique.")
 if (!is.numeric(dat$movement_per_hour) ||
-    any(dat$movement_per_hour < 0)) stop("Activity must be nonnegative numeric.")
+    any(!is.finite(dat$movement_per_hour)) ||
+    any(dat$movement_per_hour < 0)) stop("Activity must be finite and nonnegative.")
 if (!setequal(unique(dat$group), c("CON", "SIS"))) {
   stop("Expected group labels CON and SIS.")
 }
@@ -33,9 +32,10 @@ boxplot(
   data = dat,
   xlab = "Experimental group",
   ylab = "Movement events per hour",
-  main = "Mouse activity (synthetic workshop data)",
+  main = "Activity by group",
   col = c("grey85", "lightblue")
 )
+set.seed(42)  # Keep the horizontal jitter reproducible.
 stripchart(
   movement_per_hour ~ group,
   data = dat,
@@ -48,7 +48,6 @@ dev.off()
 
 # Compare unadjusted and batch-adjusted linear models.
 # Batch is included as a fixed effect for this simple teaching example.
-# The synthetic example does not support real biological conclusions.
 unadjusted <- lm(movement_per_hour ~ group, data = dat)
 batch_adjusted <- lm(movement_per_hour ~ group + batch, data = dat)
 cat("\nGroup-only model:\n")

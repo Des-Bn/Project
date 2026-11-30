@@ -1,56 +1,65 @@
 # Project
 
-**GitHub version-control demonstration lab retreat**
+Git and GitHub workshop | Lab retreat
 
-This repository shows how a single research analysis evolves through Git commits. It is a teaching example—not a real experiment. **All mouse activity data are synthetic.**
+We will use a small R analysis of mouse activity to work through the typical life cycle of a research project: an initial analysis, changes to a figure, a revised statistical model and a final reproducibility check. The point is to keep one analysis script and track how it changes, rather than accumulate files called `analysis_final_v3.R`.
 
-## What to show on GitHub
+## Getting started
 
-Open [`analysis/activity_analysis.R`](analysis/activity_analysis.R), select **History**, and click on the following commits. Every commit modifies the **same file**, rather than creating separate `analysis_final_v2.R` copies.
+- For the workshop: open [workshop/EXERCISE.md](workshop/EXERCISE.md).
+- To inspect the analysis: open [analysis/activity_analysis.R](analysis/activity_analysis.R).
+- For the dataset and column definitions: see [data/README.md](data/README.md).
+- For the session plan and practical setup: see [workshop/INSTRUCTOR.md](workshop/INSTRUCTOR.md).
 
-| Stage | Commit | What changed |
-| --- | --- | --- |
-| Version 1 | [Initial analysis](https://github.com/topohl/Project/commit/ba9ec7fe799aeea79165e56d56f697aa420e4c42) | Load synthetic data, calculate group means, make a simple bar chart |
-| Version 2 | [Improve visualization](https://github.com/topohl/Project/commit/c09feb558b302ecb71182ee6505f0308e3cdb024) | Replace the mean-only figure with a boxplot and individual observations |
-| Version 3 | [Add batch adjustment](https://github.com/topohl/Project/commit/1bd3113cd96d5ee89534ce5fdb39337bb29d2673) | Compare unadjusted and batch-adjusted linear models |
-| Version 4 | [Check and document](https://github.com/topohl/Project/commit/78cd122322ecb17f299680a1e3cf7994b1e1ea2e) | Validate inputs, save results, and record the R session |
+The browser exercises require a GitHub account and access to this private repository. R and GitHub Desktop are useful for the optional local exercises but are not required for the browser track.
 
-You can also [compare version 1 and version 4](https://github.com/topohl/Project/compare/ba9ec7fe799aeea79165e56d56f697aa420e4c42...78cd122322ecb17f299680a1e3cf7994b1e1ea2e) to see the accumulated changes.
+## Analysis
 
-**Important:** `main` always points to the most recent commit. The versions above live in its history; they are not separate branches.
+The example contains activity measurements for 24 mice across four experimental batches (CON and SIS, three mice per group and batch). We compare activity between groups, then include batch as a fixed effect in a linear model. The activity values are illustrative, not experimental observations.
 
-## Repository layout
-
-```text
-Project/
-├── README.md                     ← Start here and inspect the commit links
-├── analysis/
-│   └── activity_analysis.R       ← Same script across four versions
-├── data/
-│   └── example_data.csv          ← Synthetic mouse activity measurements
-├── workshop/
-│   └── EXERCISE.md               ← Hands-on GitHub exercise
-└── .gitignore                    ← Excludes generated results
-```
-
-## Run the latest R analysis
-
-1. Clone the repository with GitHub Desktop or Git.
-2. Open R or RStudio, and set the working directory to the root of this repository (`Project/`).
-3. Run:
+Clone the repository, open R/RStudio in the repository root and run:
 
 ```r
 source("analysis/activity_analysis.R")
 ```
 
-Only base R is required. The script writes a plot, group means, model output, and `sessionInfo()` into `results/`. That directory is ignored by Git because its contents can be regenerated.
+Alternatively, from a terminal in the repository root:
 
-The comparison of group and batch effects is designed to illustrate analytical changes and code review. **Do not interpret any model output as scientific evidence.** In actual experiments, model design, independent units, randomization, and the relevant confounding structure must be assessed.
+```sh
+Rscript analysis/activity_analysis.R
+```
 
-## Hands-on workshop
+The script uses base R. It generates `results/activity_by_group.png`, `results/group_means.csv`, `results/batch_adjusted_model.txt` and `results/session_info.txt`. Results are excluded from Git and can be regenerated from the tracked input and script.
 
-See [`workshop/EXERCISE.md`](workshop/EXERCISE.md) for a browser-based branch, commit, and pull-request exercise, plus an optional R challenge. Participants need access to this private repository (or another exercise repository).
+## Follow the analysis history
 
-## Data protection
+Open the R script on GitHub and select **History**. The four original stages below all modify the same file.
 
-Do not upload real unpublished research data or credentials to this demonstration repository. Even a private GitHub repository is not automatically approved institutional storage. A `.gitignore` rule does not remove a file that was previously committed.
+| Version | Commit | Change |
+| --- | --- | --- |
+| 1 | [Initial analysis](https://github.com/topohl/Project/commit/ba9ec7fe799aeea79165e56d56f697aa420e4c42) | Group means and a bar plot |
+| 2 | [Improve visualization](https://github.com/topohl/Project/commit/c09feb558b302ecb71182ee6505f0308e3cdb024) | Boxplots and individual observations |
+| 3 | [Add batch adjustment](https://github.com/topohl/Project/commit/1bd3113cd96d5ee89534ce5fdb39337bb29d2673) | Group-only and batch-adjusted models |
+| 4 | [Check and document](https://github.com/topohl/Project/commit/78cd122322ecb17f299680a1e3cf7994b1e1ea2e) | Input checks, saved outputs and session information |
+
+[Compare versions 1 and 4](https://github.com/topohl/Project/compare/ba9ec7fe799aeea79165e56d56f697aa420e4c42...78cd122322ecb17f299680a1e3cf7994b1e1ea2e) to see the cumulative changes. These are commits in the history of `main`, not four separate branches. Later changes maintain the workshop material.
+
+## Repository layout
+
+```text
+analysis/
+  activity_analysis.R
+data/
+  example_data.csv
+  README.md
+workshop/
+  EXERCISE.md
+  INSTRUCTOR.md
+.presentation/
+  intro_to_github.pptx
+.gitignore
+```
+
+For lab projects, keep analysis code, metadata and small shareable examples under version control. Store large or sensitive raw data in the approved institutional storage, and document how to obtain them. Ignoring a file does not remove it from existing Git history.
+
+Workshop contact: Tobias Pohl
