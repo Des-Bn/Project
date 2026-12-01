@@ -60,6 +60,9 @@ print(summary(unadjusted))
 cat("\nBatch-adjusted model:\n")
 print(summary(batch_adjusted))
 
+#can i add that here
+print(summary(unadjusted))
+
 # Export ----
 
 write.csv(group_means, "results/group_means.csv", row.names = FALSE)
