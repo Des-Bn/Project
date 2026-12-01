@@ -65,6 +65,8 @@ print(summary(unadjusted))
 
 #another change is made 
 
+print(summary(unadjusted)) # imporvement 3
+
 # Export ----
 
 write.csv(group_means, "results/group_means.csv", row.names = FALSE)
